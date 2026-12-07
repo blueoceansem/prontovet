@@ -95,6 +95,7 @@ function Index() {
       <Migracao />
       <Wave from="bg-petrol" to="text-lilac" flip />
       <Teste />
+      <Planos />
       <Faq />
       <Final />
       <Footer />
@@ -107,8 +108,8 @@ function Header() {
     <header className="sticky top-0 z-40 border-b border-petrol/10 bg-surface/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
         <a href="#top" aria-label="Prontovet"><img src={logo.url} alt="Prontovet" className="h-7 w-auto md:h-8" /></a>
-        <nav className="hidden items-center gap-1 md:flex">
-          {[["Prontuário por voz", "#voz"], ["Recursos", "#recursos"], ["Internação", "#internacao"], ["Dúvidas", "#duvidas"]].map(([l, h]) => (
+        <nav className="hidden items-center gap-1 lg:flex">
+          {[["Prontuário por voz", "#voz"], ["Recursos", "#recursos"], ["Internação", "#internacao"], ["Planos", "#planos"], ["Dúvidas", "#duvidas"]].map(([l, h]) => (
             <a key={h} href={h} className="rounded-full px-4 py-2 text-sm font-semibold text-petrol/80 transition-colors hover:bg-ice hover:text-petrol">{l}</a>
           ))}
         </nav>
@@ -485,6 +486,63 @@ const FAQ = [
   ["A emissão de nota fiscal já fica disponível para qualquer clínica?", "A emissão depende do credenciamento da clínica e da configuração fiscal com o contador. A equipe pode orientar a avaliação do seu caso."],
 ];
 
+const planos = [
+  { name: "Individual", slug: "individual", users: 1, promo: "59,90", regular: "149,90", voice: 200, trial: 50 },
+  { name: "Clínica", slug: "clinica", users: 5, promo: "89,90", regular: "169,90", voice: 350, trial: 90 },
+  { name: "Clínica Plus", slug: "clinica_plus", users: 10, promo: "119,90", regular: "199,90", voice: 500, trial: 125 },
+];
+
+const recursosDosPlanos = [
+  "Prontuário, pacientes e tutores",
+  "Recursos de voz com revisão do profissional",
+  "Receitas e documentos com a sua identidade",
+  "Exames, laudos e anexos",
+  "Bulário integrado",
+  "Conta do paciente, caixa e financeiro",
+  "Estoque, produtos e serviços",
+];
+
+function Planos() {
+  return (
+    <section id="planos" aria-labelledby="planos-title" className="scroll-mt-20 bg-ice py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="mx-auto max-w-3xl text-center">
+          <Selo tone="coral">Oferta de lançamento</Selo>
+          <h2 id="planos-title" className="mt-4 text-3xl font-extrabold tracking-tight md:text-5xl">Planos mensais do ProntoVET</h2>
+          <p className="mt-4 text-base text-petrol/80 md:text-lg">Preço promocional por 6 meses para os 100 primeiros inscritos elegíveis. Experimente por 10 dias grátis, sem cartão e sem cobrança automática.</p>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {planos.map((plan) => (
+            <article key={plan.slug} className={`flex flex-col rounded-3xl border bg-surface p-5 shadow-lift sm:p-6 ${plan.slug === "clinica" ? "border-coral ring-2 ring-coral" : "border-petrol/15"}`}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xl font-bold">{plan.name}</h3>
+                {plan.slug === "clinica" && <Selo tone="coral">Para sua clínica</Selo>}
+              </div>
+              <p className="mt-1 text-sm">{plan.users === 1 ? "1 usuário" : `Até ${plan.users} usuários`}</p>
+              <p className="mt-5 text-3xl font-extrabold tracking-tight lg:text-4xl">R$ {plan.promo}<span className="text-base font-medium">/mês</span></p>
+              <p className="mt-1 text-sm">Nos primeiros 6 meses da oferta</p>
+              <p className="mt-3 rounded-xl bg-ice px-3 py-2 text-sm">Preço regular a partir do 7º mês: <strong>R$ {plan.regular}/mês</strong></p>
+              <p className="mt-4 text-sm font-semibold">{plan.voice} minutos de IA de voz por mês{plan.users > 1 ? " compartilhados" : ""}</p>
+              <p className="mt-1 text-sm">Teste de 10 dias: {plan.trial} minutos de voz.</p>
+              <ul className="mb-6 mt-5 flex-1 space-y-2 text-sm">
+                {recursosDosPlanos.map((item) => (
+                  <li key={item} className="flex items-start gap-2"><CheckCircle2 aria-hidden className="mt-0.5 size-4 shrink-0" />{item}</li>
+                ))}
+              </ul>
+              <Cta href={`https://prontovet.app.br/auth?modo=criar&plano=${plan.slug}`} variant={plan.slug === "clinica" ? "coral" : "petrol"}>
+                Testar 10 dias grátis<span className="sr-only"> no plano {plan.name}</span>
+              </Cta>
+            </article>
+          ))}
+        </div>
+        <p className="mx-auto mt-7 max-w-3xl text-center text-sm text-petrol/80">
+          A oferta depende da disponibilidade no cadastro. Os minutos de voz correspondem à duração das gravações processadas pela IA. Eles não são cumulativos e renovam a cada ciclo válido da assinatura.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 function Faq() {
   return (
     <section id="duvidas" className="relative scroll-mt-20 bg-surface py-20 md:py-28">
@@ -531,6 +589,7 @@ function Footer() {
     <footer className="border-t border-on-color/10 bg-petrol-deep py-8 text-on-color/60">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-sm md:flex-row">
         <span className="rounded-xl bg-surface px-3 py-2"><img src={logo.url} alt="Prontovet" className="h-6 w-auto" /></span>
+        <a href="#planos" className="font-semibold text-on-color hover:underline">Planos e preços</a>
         <p>© {new Date().getFullYear()} Prontovet. Todos os direitos reservados.</p>
       </div>
     </footer>
