@@ -3,7 +3,7 @@ import { useEffect, type ReactNode } from "react";
 import {
   Mic, Pill, BedDouble, Wallet, ClipboardList, Clock, Receipt, CalendarDays, History, FileText,
   Users, CheckCircle2, ArrowRight, Sparkles, ShieldCheck, Activity, ArrowLeftRight, Database,
-  CreditCard, Settings2, PlayCircle, Plus, HeartPulse, TrendingUp, ListChecks, Stethoscope,
+  CreditCard, Plus, HeartPulse, TrendingUp, ListChecks, Stethoscope,
 } from "lucide-react";
 import logo from "@/assets/prontovet-logo.png.asset.json";
 
@@ -37,7 +37,7 @@ function R({ children, d = 0, className = "" }: { children: ReactNode; d?: numbe
   return <div className={`reveal ${className}`} style={{ transitionDelay: `${d}ms` }}>{children}</div>;
 }
 
-const CTA_URL = "#teste";
+const CTA_URL = "#planos";
 
 function Cta({ children, variant = "coral", href = CTA_URL }: { children: ReactNode; variant?: "coral" | "petrol" | "light"; href?: string }) {
   const v = {
@@ -93,8 +93,7 @@ function Index() {
       <Financeiro />
       <Wave from="bg-ice" to="text-petrol" />
       <Migracao />
-      <Wave from="bg-petrol" to="text-lilac" flip />
-      <Teste />
+      <Wave from="bg-petrol" to="text-ice" flip />
       <Planos />
       <Faq />
       <Final />
@@ -426,7 +425,7 @@ function Migracao() {
         <div>
           <SectionHead dark center={false} selo="JÁ USA OUTRO SISTEMA?" tone="dark" title="Antes de trocar, descubra como seus dados podem acompanhar a mudança."
             sub="A equipe do Prontovet avalia o sistema de origem e orienta a importação dos dados disponíveis, para você entender o que pode ser levado para a nova operação." />
-          <R d={150} className="mt-8"><Cta href="#teste">Falar sobre a migração da minha clínica</Cta></R>
+          <R d={150} className="mt-8"><Cta>Falar sobre a migração da minha clínica</Cta></R>
         </div>
         <R d={200}>
           <div className="rounded-[2rem] bg-on-color/10 p-7 ring-1 ring-on-color/15">
@@ -437,37 +436,6 @@ function Migracao() {
             </div>
             <p className="mt-7 leading-relaxed text-on-color/85">A viabilidade e o alcance da migração dependem da base de origem. Converse com a equipe sobre o cenário da sua clínica.</p>
           </div>
-        </R>
-      </div>
-    </section>
-  );
-}
-
-function Teste() {
-  const steps = [
-    { n: "01", i: CreditCard, tone: "bg-coral text-petrol-deep", t: "Escolha seu plano", d: "Confira o valor, a quantidade de usuários e os recursos disponíveis antes de confirmar o cadastro." },
-    { n: "02", i: Settings2, tone: "bg-teal text-petrol-deep", t: "Configure sua operação", d: "Cadastre a equipe, os serviços, os produtos e a identidade da clínica." },
-    { n: "03", i: PlayCircle, tone: "bg-lilac-ink text-on-color", t: "Explore o fluxo de atendimento", d: "Conheça a agenda, revise um registro por voz, prepare documentos e confira a conta de um atendimento." },
-  ];
-  return (
-    <section id="teste" className="relative scroll-mt-20 bg-lilac py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5">
-        <SectionHead selo="CONHEÇA O PRONTOVET NA PRÁTICA" tone="lilac" title="Teste por 10 dias e avalie como o Prontovet se encaixa na sua rotina."
-          sub="Conheça o registro por voz e os recursos de gestão antes de decidir pela continuidade da assinatura." />
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
-          {steps.map((s, k) => (
-            <R key={s.n} d={k * 130}>
-              <article className="group h-full rounded-[1.75rem] bg-surface p-7 shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift">
-                <div className="flex items-center justify-between"><IconTile icon={s.i} tone={s.tone} /><span className="text-4xl font-black text-lilac-ink/15">{s.n}</span></div>
-                <h3 className="mt-6 text-lg font-bold">{s.t}</h3>
-                <p className="mt-3 leading-relaxed text-petrol/70">{s.d}</p>
-              </article>
-            </R>
-          ))}
-        </div>
-        <R d={150} className="mt-12 text-center">
-          <Cta variant="petrol">Escolher meu plano e testar 10 dias grátis</Cta>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-petrol/65">É necessário cadastrar um cartão de crédito. O valor e a data da primeira mensalidade aparecem antes da confirmação. Para não ser cobrado, cancele até o fim do teste.</p>
         </R>
       </div>
     </section>
